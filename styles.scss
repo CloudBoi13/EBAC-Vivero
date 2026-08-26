@@ -1,0 +1,239 @@
+// =========================================================
+// Vivero Urbano — Tarjeta de producto (componente BEM)
+// =========================================================
+@use 'sass:color';
+
+// Paleta pensada para un vivero de plantas de interior:
+// nada de verde-menta genérico, sino tonos de hoja, barro
+// y tierra que evocan macetas de cerámica reales.
+
+$color-hoja-oscura: #2d4a3e;   // verde bosque profundo (texto, acentos fuertes)
+$color-hoja-media:  #4f7a63;   // verde salvia (hover, detalles)
+$color-barro:       #c98a3d;   // ocre/barro cocido (precio, CTA)
+$color-crema:       #f6f1e7;   // fondo cálido, no blanco puro
+$color-carbon:      #23291f;   // casi-negro con tinte verde, para texto
+
+$font-display: 'Fraunces', Georgia, serif;
+$font-body: 'Inter', -apple-system, sans-serif;
+
+$radio-base: 14px;
+$sombra-suave: 0 6px 18px rgba(35, 41, 31, 0.12);
+$sombra-hover: 0 14px 30px rgba(35, 41, 31, 0.2);
+
+// ---------------------------------------------------------
+// Bloque: card
+// Elemento: card__imagen, card__cuerpo, card__etiqueta,
+//           card__titulo, card__descripcion, card__precio,
+//           card__boton
+// Modificador: card--destacado
+// ---------------------------------------------------------
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 300px;
+  background-color: #fff;
+  border-radius: $radio-base;
+  overflow: hidden;
+  box-shadow: $sombra-suave;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: $font-body;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $sombra-hover;
+  }
+
+  // Elemento: imagen del producto
+  &__imagen {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+
+  // Elemento: contenedor de contenido textual
+  &__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.1rem 1.25rem 1.4rem;
+  }
+
+  // Elemento: etiqueta pequeña tipo "Recién llegado"
+  &__etiqueta {
+    align-self: flex-start;
+    font-family: $font-body;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-hoja-media;
+    background-color: rgba(79, 122, 99, 0.12);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.2rem;
+  }
+
+  // Elemento: título del producto
+  &__titulo {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $color-carbon;
+    margin: 0;
+  }
+
+  // Elemento: descripción breve
+  &__descripcion {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: rgba(35, 41, 31, 0.72);
+    margin: 0;
+  }
+
+  // Elemento: precio
+  &__precio {
+    font-family: $font-display;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $color-barro;
+    margin: 0.2rem 0 0.4rem;
+  }
+
+  // Elemento: botón "Ver detalles"
+  &__boton {
+    align-self: flex-start;
+    font-family: $font-body;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: $color-hoja-oscura;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      background-color: $color-hoja-media;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  // Modificador: card--destacado (para el producto "estrella")
+  &--destacado {
+    border: 2px solid $color-barro;
+
+    .card__etiqueta {
+      color: $color-barro;
+      background-color: rgba(201, 138, 61, 0.14);
+    }
+  }
+}
+
+// ---------------------------------------------------------
+// Grid de tarjetas (contenedor de la sección)
+// ---------------------------------------------------------
+
+.catalogo {
+  background-color: $color-crema;
+  padding: 3rem 1.5rem;
+
+  &__titulo {
+    font-family: $font-display;
+    font-size: 2rem;
+    color: $color-carbon;
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+
+  &__subtitulo {
+    font-family: $font-body;
+    text-align: center;
+    color: rgba(35, 41, 31, 0.65);
+    margin-bottom: 2.4rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+    max-width: 980px;
+    margin: 0 auto;
+    justify-items: center;
+  }
+}
+
+// ---------------------------------------------------------
+// Bloque: modal-planta
+// Sobrescribe/estiliza el modal de Bootstrap con la misma
+// identidad visual del vivero (BEM aplicado sobre Bootstrap).
+// ---------------------------------------------------------
+
+.modal-planta {
+  font-family: $font-body;
+
+  &__header {
+    background-color: $color-hoja-oscura;
+    color: #fff;
+    border-bottom: none;
+  }
+
+  &__titulo {
+    font-family: $font-display;
+    font-weight: 600;
+  }
+
+  &__cerrar {
+    color: #fff;
+    opacity: 0.85;
+  }
+
+  &__cuidado {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.92rem;
+    color: $color-carbon;
+  }
+
+  &__icono {
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+
+  &__precio-final {
+    font-family: $font-display;
+    font-size: 1.3rem;
+    color: $color-barro;
+    font-weight: 600;
+  }
+
+  &__boton-comprar {
+    background-color: $color-barro;
+    border-color: $color-barro;
+
+    &:hover {
+      background-color: color.adjust($color-barro, $lightness: -8%);
+      border-color: color.adjust($color-barro, $lightness: -8%);
+    }
+  }
+}
+
+// ---------------------------------------------------------
+// Responsive: en pantallas muy pequeñas, tarjetas a ancho
+// completo para que no se vean apretadas.
+// ---------------------------------------------------------
+
+@media (max-width: 420px) {
+  .card {
+    max-width: 100%;
+  }
+}

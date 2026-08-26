@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivero Urbano — Plantas de interior</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap: solo lo usamos para la funcionalidad del modal -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/css/bootstrap.min.css">
+
+  <!-- Nuestro CSS compilado desde Sass (scss/styles.scss -> css/styles.css) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <section class="catalogo">
+    <h1 class="catalogo__titulo">Vivero Urbano</h1>
+    <p class="catalogo__subtitulo">Plantas de interior para quienes recién empiezan a cuidar hojas</p>
+
+    <div class="catalogo__grid">
+
+      <!-- ============ Tarjeta 1 ============ -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=400"
+             alt="Monstera Deliciosa" class="card__imagen">
+        <div class="card__cuerpo">
+          <span class="card__etiqueta">Recién llegado</span>
+          <h5 class="card__titulo">Monstera Deliciosa</h5>
+          <p class="card__descripcion">Hojas grandes y perforadas, ideal para dar un toque tropical a cualquier rincón con luz indirecta.</p>
+          <p class="card__precio">$450 MXN</p>
+          <button class="card__boton" data-toggle="modal" data-target="#modalMonstera">
+            Ver detalles
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ Tarjeta 2 (destacada) ============ -->
+      <div class="card card--destacado">
+        <img src="https://images.unsplash.com/photo-1632207691143-643e2a9a9361?w=400"
+             alt="Pilea Peperomioides" class="card__imagen">
+        <div class="card__cuerpo">
+          <span class="card__etiqueta">Favorita del mes</span>
+          <h5 class="card__titulo">Pilea Peperomioides</h5>
+          <p class="card__descripcion">Conocida como "planta del dinero" por sus hojas redondas. Fácil de cuidar y perfecta para principiantes.</p>
+          <p class="card__precio">$320 MXN</p>
+          <button class="card__boton" data-toggle="modal" data-target="#modalPilea">
+            Ver detalles
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ Tarjeta 3 ============ -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=400"
+             alt="Sansevieria" class="card__imagen">
+        <div class="card__cuerpo">
+          <span class="card__etiqueta">Resistente</span>
+          <h5 class="card__titulo">Sansevieria</h5>
+          <p class="card__descripcion">Casi indestructible: sobrevive con poca luz y riego espaciado. La mejor opción si sueles olvidarte de regar.</p>
+          <p class="card__precio">$280 MXN</p>
+          <button class="card__boton" data-toggle="modal" data-target="#modalSansevieria">
+            Ver detalles
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ Modal: Monstera ============ -->
+  <div class="modal fade" id="modalMonstera" tabindex="-1" role="dialog" aria-labelledby="modalMonsteraLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content modal-planta">
+        <div class="modal-header modal-planta__header">
+          <h5 class="modal-title modal-planta__titulo" id="modalMonsteraLabel">Monstera Deliciosa</h5>
+          <button type="button" class="close modal-planta__cerrar" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">☀️</span>
+            <span>Luz indirecta brillante, evitar sol directo del mediodía.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">💧</span>
+            <span>Regar cada 7–10 días, dejando secar la tierra entre riegos.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">📏</span>
+            <span>Altura de entrega: 35–40 cm en maceta de 17 cm.</span>
+          </div>
+          <p class="modal-planta__precio-final">$450 MXN</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn modal-planta__boton-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Modal: Pilea ============ -->
+  <div class="modal fade" id="modalPilea" tabindex="-1" role="dialog" aria-labelledby="modalPileaLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content modal-planta">
+        <div class="modal-header modal-planta__header">
+          <h5 class="modal-title modal-planta__titulo" id="modalPileaLabel">Pilea Peperomioides</h5>
+          <button type="button" class="close modal-planta__cerrar" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">☀️</span>
+            <span>Luz indirecta media a brillante; girar la maceta cada semana para que crezca pareja.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">💧</span>
+            <span>Regar cada 7 días aproximadamente, cuando la tierra esté seca al tacto.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">📏</span>
+            <span>Altura de entrega: 20–25 cm en maceta de 12 cm.</span>
+          </div>
+          <p class="modal-planta__precio-final">$320 MXN</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn modal-planta__boton-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Modal: Sansevieria ============ -->
+  <div class="modal fade" id="modalSansevieria" tabindex="-1" role="dialog" aria-labelledby="modalSansevieriaLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content modal-planta">
+        <div class="modal-header modal-planta__header">
+          <h5 class="modal-title modal-planta__titulo" id="modalSansevieriaLabel">Sansevieria</h5>
+          <button type="button" class="close modal-planta__cerrar" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">☀️</span>
+            <span>Tolera poca luz, incluso interiores sin ventana directa.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">💧</span>
+            <span>Regar cada 2–3 semanas; es más fácil matarla por exceso de agua que por falta.</span>
+          </div>
+          <div class="modal-planta__cuidado">
+            <span class="modal-planta__icono">📏</span>
+            <span>Altura de entrega: 30 cm en maceta de 14 cm.</span>
+          </div>
+          <p class="modal-planta__precio-final">$280 MXN</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn modal-planta__boton-comprar">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/js/bootstrap.min.js"></script>
+</body>
+</html>
